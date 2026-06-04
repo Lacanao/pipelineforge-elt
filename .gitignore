@@ -1,0 +1,9 @@
+# Entornos y Seguridad
+venv/
+.env
+
+#Datos crudos y procesados
+data/
+
+#Cache de Python
+__pycache__/
