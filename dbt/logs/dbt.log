@@ -1,0 +1,30 @@
+[0m12:49:14.371662 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DA8B93A7B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DA8863ED50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DA8CD03ED0>]}
+
+
+============================== 12:49:14.398083 | 274b456d-fb08-4571-b7f6-f9616a115a87 ==============================
+[0m12:49:14.398083 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:49:14.398846 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\marti\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt init pipeline', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m12:49:14.446169 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\marti\.dbt
+[0m12:49:14.450226 [debug] [MainThread]: Starter project path: C:\Users\marti\OneDrive\Desktop\pipelineforge-etl\.venv\Lib\site-packages\dbt\include\starter_project
+[0m12:49:14.482956 [info ] [MainThread]: 
+Your new dbt project "pipeline" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m12:49:14.484024 [info ] [MainThread]: Setting up your profile.
+[0m12:51:02.637661 [info ] [MainThread]: Profile pipeline written to C:\Users\marti\.dbt\profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m12:51:02.640776 [debug] [MainThread]: Command `dbt init` succeeded at 12:51:02.640612 after 108.46 seconds
+[0m12:51:02.641185 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DAA73B36F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DA8CBD20F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DAA733A580>]}
+[0m12:51:02.641565 [debug] [MainThread]: Flushing usage events
+[0m12:51:04.005899 [debug] [MainThread]: An error was encountered while trying to flush usage events

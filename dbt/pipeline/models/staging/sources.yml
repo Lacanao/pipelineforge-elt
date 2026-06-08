@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: src_fintech # Nombre de la fuente de datos 
+    schema: raw_fintech # Nombre del dataset en BigQuery 
+    tables:
+      - name: prestamos
+        description: "Tabla de préstamos crudos, cargada directamente desde el CSV original."
+      - name: pagos
+        description: "Tabla de pagos crudos, cargada directamente desde el CSV original."
