@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_prestamos
+    columns:
+      - name: id_prestamo
+        tests:
+          - unique
+          - not_null
+      - name: estado_prestamo
+        tests:
+          - accepted_values:
+              values: ['ACTIVO', 'CANCELADO', 'MORA', 'REFINANCIADO']
+
+  - name: stg_pagos
+    columns:
+      - name: id_pago
+        tests:
+          - unique
+          - not_null
+      - name: id_prestamo
+        tests:
+          - not_null

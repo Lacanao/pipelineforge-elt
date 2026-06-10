@@ -6,7 +6,7 @@ renamed_and_casted AS (
     SELECT
         -- IDs (Estandarizamos el nombre para el futuro JOIN)
         id_pago,
-        loan_id AS prestamo_id,
+        loan_id AS id_prestamo,
         
         -- Métricas
         CAST(monto_pagado AS FLOAT64) AS monto_pagado,
