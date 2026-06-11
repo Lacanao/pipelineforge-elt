@@ -1,0 +1,42 @@
+name: CrediNow Daily ETL
+
+# 1. ¿CUÁNDO SE EJECUTA? (El Despertador)
+on:
+  schedule:
+    # Formato CRON: Minuto Hora Día Mes DíaDeLaSemana
+    # Ejecuta a las 07:30 AM todos los días
+    - cron: '30 7 * * *'
+  # Permite ejecutarlo a mano desde la web de GitHub con un botón
+  workflow_dispatch: 
+
+# 2. ¿QUÉ TIENE QUE HACER? (Las Tareas)
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 Clonar el código del repositorio
+        uses: actions/checkout@v3
+
+      - name: 🐍 Instalar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.13'
+
+      - name: 📦 Instalar dependencias (dbt y pandas)
+        run: pip install -r requirements.txt
+
+      # FASE 1: Python EL
+      - name: 🚚 Ejecutar Extracción y Carga a BigQuery
+        run: python src/load.py
+        env:
+          # En producción, esto se guarda en los Secrets de GitHub por seguridad
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GCP_CREDENTIALS }}
+
+      # FASE 2: dbt Transform
+      - name: 🪄 Ejecutar dbt run (Transformación)
+        run: dbt run --project-dir dbt/pipeline --profiles-dir .
+
+      # FASE 3: dbt Test
+      - name: 🛡️ Ejecutar dbt test (Calidad)
+        run: dbt test --project-dir dbt/pipeline --profiles-dir .
